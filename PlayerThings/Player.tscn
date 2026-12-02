@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5qtqd8dxio5w"]
 
-[ext_resource type="Script" uid="uid://c5arwiupvtkjs" path="res://player.gd" id="1_dtqjt"]
+[ext_resource type="Script" uid="uid://c5arwiupvtkjs" path="res://PlayerThings/player.gd" id="1_dtqjt"]
 [ext_resource type="Texture2D" uid="uid://bg7itov17haj3" path="res://Spites/Idle/Fidle1.png" id="2_5ncpa"]
 [ext_resource type="Texture2D" uid="uid://bna45bone4cga" path="res://Spites/Idle/Fidle2.png" id="3_wi0c6"]
 [ext_resource type="Texture2D" uid="uid://cdwrla42foog7" path="res://Spites/Walking/Fwalking1.png" id="4_hp6x6"]
@@ -19,7 +19,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"idle",
-"speed": 2.0
+"speed": 1.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -48,6 +48,8 @@ script = ExtResource("1_dtqjt")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1675918332]
 sprite_frames = SubResource("SpriteFrames_d6rpx")
 animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.08080895
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1159517588]
 position = Vector2(1, 4)

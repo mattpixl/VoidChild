@@ -25,13 +25,22 @@ extends CharacterBody2D
 @export var dash_time: float = 0.15
 @export var dash_end_speed: float = 160.0
 
-@export var hidden_sprite: Sprite2D          # drag the Sprite2D here in the Inspector
-@export var reveal_radius: float = 40.0
-@export var reveal_offset := Vector2(1, 4)   # circle center relative to the player (matches your collision box)
+@export_group("Reveal")
+@export var hidden_sprite_1: Sprite2D
+@export var radius_1: float = 40.0
+@export var offset_1 := Vector2(1, 4)
+@export var hidden_sprite_2: Sprite2D
+@export var radius_2: float = 70.0
+@export var offset_2 := Vector2(1, 4)   # how many steps per second
+@export var bob_pixels: float = 1.0     # how far each step moves
+@export var bob_delay_1: float = 0   # seconds to shift sprite 1's bob
+@export var bob_delay_2: float = 0    # seconds to shift sprite 2's bob
 
-@export var camera_lerp: float = 8.0   # higher = snappier follow
-@export var cam_dead_zone := Vector2(20.0, 10.0)   # how far you can move before the camera follows
+@export_group("Camera")
+@export var camera_lerp: float = 8.0
+@export var cam_dead_zone := Vector2(20.0, 10.0)
 var _cam_pos := Vector2.ZERO
+
 
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
@@ -57,6 +66,9 @@ func _ready() -> void:
 	camera.top_level = true
 	_cam_pos = global_position
 	camera.global_position = _cam_pos.round()
+	for s in [hidden_sprite_1, hidden_sprite_2]:
+		if s and s.material:
+			s.material = s.material.duplicate()
 
 func _ensure_action(action: StringName, keys: Array) -> void:
 	if InputMap.has_action(action):
@@ -70,10 +82,24 @@ func _ensure_action(action: StringName, keys: Array) -> void:
 func _physics_process(delta: float) -> void:
 	_move(delta)
 	_update_camera()
-	if hidden_sprite and hidden_sprite.material:
-		var mat := hidden_sprite.material as ShaderMaterial
-		mat.set_shader_parameter("center", (global_position + reveal_offset).round())
-		mat.set_shader_parameter("radius", reveal_radius)
+	_update_reveal(hidden_sprite_1, radius_1, (global_position + offset_1 + _bob_offset(bob_delay_1)).round())
+	_update_reveal(hidden_sprite_2, radius_2, (global_position + offset_2 + _bob_offset(bob_delay_2)).round())
+	
+func _bob_offset(delay: float) -> Vector2:
+	if sprite.animation != "idle":
+		return Vector2.ZERO                     # walking, jumping, falling: no bob
+	var fps := sprite.sprite_frames.get_animation_speed("idle") * sprite.speed_scale
+	var phase := float(sprite.frame) + sprite.frame_progress + delay * fps
+	var tall := posmod(floori(phase), 2) == 0   # even = frame 0, the taller frame
+	return Vector2(0.0, -bob_pixels if tall else 0.0)
+
+func _update_reveal(sprite: Sprite2D, radius: float, center: Vector2) -> void:
+	if sprite == null:
+		return
+	var mat := sprite.material as ShaderMaterial
+	if mat:
+		mat.set_shader_parameter("center", center)
+		mat.set_shader_parameter("radius", radius)
 
 func _update_camera() -> void:
 	var diff := global_position - _cam_pos
