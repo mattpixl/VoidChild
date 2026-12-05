@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://3m6y0kygi62x"]
+
+[ext_resource type="Texture2D" uid="uid://8l8ryy4fyp5k" path="res://Spites/Part1/MainIsland1.png" id="1_bn4tt"]
+[ext_resource type="Shader" uid="uid://rlujg5ihmvxe" path="res://Shaders/reveal.gdshader" id="2_h1ax1"]
+[ext_resource type="Texture2D" uid="uid://c7kidodoheqvh" path="res://Spites/Part2/MainIsland2Part1.png" id="3_3lxet"]
+[ext_resource type="Texture2D" uid="uid://bqln3pagqd83b" path="res://Spites/Part1/MainIsland3.png" id="4_s3mrg"]
+[ext_resource type="Script" uid="uid://bvsoeody5wrie" path="res://Scripts/door.gd" id="5_45ub7"]
+[ext_resource type="Texture2D" uid="uid://blde8yena2i2c" path="res://Spites/Part1/butten.png" id="6_2kbek"]
+[ext_resource type="PackedScene" uid="uid://c5qtqd8dxio5w" path="res://PlayerThings/Player.tscn" id="7_qt5qy"]
+[ext_resource type="Texture2D" uid="uid://cmrlv063n080q" path="res://Spites/Part1/mainisland4.png" id="8_nrfma"]
+[ext_resource type="Script" uid="uid://bjt5c0kxd4ptb" path="res://Scripts/killzone.gd" id="9_h1ax1"]
+[ext_resource type="Script" uid="uid://cfcyc6efq8s4d" path="res://Scripts/trigger_text.gd" id="10_s3mrg"]
+[ext_resource type="FontFile" uid="uid://3x7rkcnyoflc" path="res://Fonts/m5x7.ttf" id="11_45ub7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rs2t6"]
+shader = ExtResource("2_h1ax1")
+shader_parameter/center = Vector2(0, 0)
+shader_parameter/radius = 40.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vsr56"]
+shader = ExtResource("2_h1ax1")
+shader_parameter/center = Vector2(0, 0)
+shader_parameter/radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h1ax1"]
+size = Vector2(96, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3mrg"]
+size = Vector2(64, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vsr56"]
+size = Vector2(556, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pgyf0"]
+size = Vector2(254, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hlg7n"]
+size = Vector2(406, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dl8mf"]
+size = Vector2(20, 24)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xcayt"]
+shader = ExtResource("2_h1ax1")
+shader_parameter/center = Vector2(0, 0)
+shader_parameter/radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3lxet"]
+size = Vector2(2940.5, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kbek"]
+size = Vector2(96, 66)
+
+[node name="Level1Test" type="Node2D" unique_id=916816477]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1334427811]
+
+[node name="Sprite2D4" type="Sprite2D" parent="StaticBody2D" unique_id=2125167777]
+position = Vector2(500, 250)
+texture = ExtResource("1_bn4tt")
+
+[node name="Sprite2D8" type="Sprite2D" parent="StaticBody2D" unique_id=703207731]
+position = Vector2(-500, 250)
+texture = ExtResource("1_bn4tt")
+
+[node name="Sprite2D5" type="Sprite2D" parent="StaticBody2D" unique_id=1728997945]
+position = Vector2(500, 750)
+texture = ExtResource("1_bn4tt")
+
+[node name="Sprite2D6" type="Sprite2D" parent="StaticBody2D" unique_id=2007609564]
+position = Vector2(1500, 250)
+texture = ExtResource("1_bn4tt")
+
+[node name="Sprite2D7" type="Sprite2D" parent="StaticBody2D" unique_id=1257524778]
+position = Vector2(1500, 750)
+texture = ExtResource("1_bn4tt")
+
+[node name="Sprite2D9" type="Sprite2D" parent="StaticBody2D" unique_id=810650574]
+position = Vector2(-500, 750)
+texture = ExtResource("1_bn4tt")
+
+[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D" unique_id=2108148985]
+material = SubResource("ShaderMaterial_rs2t6")
+position = Vector2(500, 250)
+texture = ExtResource("3_3lxet")
+
+[node name="Sprite2D3" type="Sprite2D" parent="StaticBody2D" unique_id=320145016]
+material = SubResource("ShaderMaterial_vsr56")
+position = Vector2(500, 250)
+texture = ExtResource("4_s3mrg")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1018641994]
+position = Vector2(64, 232)
+shape = SubResource("RectangleShape2D_h1ax1")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=1891740780]
+position = Vector2(64, 248)
+shape = SubResource("RectangleShape2D_s3mrg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2048196374]
+position = Vector2(410, 272)
+shape = SubResource("RectangleShape2D_vsr56")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1885381247]
+position = Vector2(410, 313)
+shape = SubResource("RectangleShape2D_pgyf0")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1232852317]
+position = Vector2(410, 292)
+shape = SubResource("RectangleShape2D_hlg7n")
+
+[node name="Door" type="Area2D" parent="." unique_id=1656159666]
+script = ExtResource("5_45ub7")
+target_scene = "uid://ciahx28i77ll5"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=727557310]
+position = Vector2(400, 250)
+shape = SubResource("RectangleShape2D_dl8mf")
+
+[node name="Prompt" type="Sprite2D" parent="Door" unique_id=3842806]
+position = Vector2(411, 242)
+texture = ExtResource("6_2kbek")
+
+[node name="CharacterBody2D" parent="." unique_id=755965021 node_paths=PackedStringArray("hidden_sprite_1", "hidden_sprite_2", "hidden_sprite_3") instance=ExtResource("7_qt5qy")]
+position = Vector2(62, 206)
+hidden_sprite_1 = NodePath("../StaticBody2D/Sprite2D2")
+radius_1 = 70.0
+hidden_sprite_2 = NodePath("../StaticBody2D/Sprite2D3")
+radius_2 = 30.0
+hidden_sprite_3 = NodePath("../Sprite2D4")
+radius_3 = 30.0
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=674489614]
+position = Vector2(-13, -17)
+offset = Vector2(0, 20)
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=2459326]
+material = SubResource("ShaderMaterial_xcayt")
+position = Vector2(500, 250)
+texture = ExtResource("8_nrfma")
+
+[node name="KillZone" type="Area2D" parent="." unique_id=267241406 node_paths=PackedStringArray("respawn_point")]
+position = Vector2(502, 251)
+script = ExtResource("9_h1ax1")
+respawn_point = NodePath("../respawn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillZone" unique_id=1353514146]
+position = Vector2(0, 250)
+shape = SubResource("RectangleShape2D_3lxet")
+
+[node name="respawn" type="Marker2D" parent="." unique_id=647231988]
+position = Vector2(399, 246)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1969329526]
+position = Vector2(-505, -57)
+script = ExtResource("10_s3mrg")
+text = "What happend, and Why is my Head in so Much Pain"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1387436311]
+position = Vector2(569, 248)
+shape = SubResource("RectangleShape2D_2kbek")
+
+[node name="TextBox" type="PanelContainer" parent="Area2D" unique_id=1341143618]
+custom_minimum_size = Vector2(60, 0)
+offset_left = 495.0
+offset_top = 229.0
+offset_right = 642.0
+offset_bottom = 258.0
+
+[node name="Label" type="Label" parent="Area2D/TextBox" unique_id=1439370425]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("11_45ub7")
+theme_override_font_sizes/font_size = 16
+text = "
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=550241017]
+position = Vector2(-172, -19)
+script = ExtResource("10_s3mrg")
+text = "I Wonder whats in Here"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=627209148]
+position = Vector2(569, 248)
+shape = SubResource("RectangleShape2D_2kbek")
+
+[node name="TextBox" type="PanelContainer" parent="Area2D3" unique_id=1081707693]
+custom_minimum_size = Vector2(60, 0)
+offset_left = 495.0
+offset_top = 229.0
+offset_right = 642.0
+offset_bottom = 258.0
+
+[node name="Label" type="Label" parent="Area2D3/TextBox" unique_id=484963028]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("11_45ub7")
+theme_override_font_sizes/font_size = 16
+text = "
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=2064959740]
+position = Vector2(-328, -19)
+script = ExtResource("10_s3mrg")
+text = "Where is This, Its so Cooled and Dark"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=302715909]
+position = Vector2(569, 248)
+shape = SubResource("RectangleShape2D_2kbek")
+
+[node name="TextBox" type="PanelContainer" parent="Area2D2" unique_id=784201917]
+custom_minimum_size = Vector2(60, 0)
+offset_left = 495.0
+offset_top = 229.0
+offset_right = 642.0
+offset_bottom = 258.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Area2D2/TextBox" unique_id=1451290670]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("11_45ub7")
+theme_override_font_sizes/font_size = 16
+text = "
+"
+horizontal_alignment = 1
+vertical_alignment = 1

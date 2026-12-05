@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://sanao5of1emr"]
+
+[ext_resource type="Texture2D" uid="uid://csqxqm8kt1nis" path="res://Spites/Part1/InsideMainIsland3.png" id="1_c5jxb"]
+[ext_resource type="Texture2D" uid="uid://b1jenb4k8j231" path="res://Spites/Part3/InsideMainIsland1P3.png" id="2_6lmv3"]
+[ext_resource type="Shader" uid="uid://rlujg5ihmvxe" path="res://Shaders/reveal.gdshader" id="3_2ig3i"]
+[ext_resource type="Texture2D" uid="uid://dv07levogtpwb" path="res://Spites/Part3/InsideMainIsland2P3.png" id="4_ji71y"]
+[ext_resource type="Texture2D" uid="uid://dm3e1irsnvim1" path="res://Spites/Part2/NLNGlamp.png" id="5_cjaap"]
+[ext_resource type="Script" uid="uid://bvsoeody5wrie" path="res://Scripts/door.gd" id="6_cn6lj"]
+[ext_resource type="Texture2D" uid="uid://blde8yena2i2c" path="res://Spites/Part1/butten.png" id="7_6scix"]
+[ext_resource type="PackedScene" uid="uid://c5qtqd8dxio5w" path="res://PlayerThings/Player.tscn" id="8_s4lqd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6lmv3"]
+shader = ExtResource("3_2ig3i")
+shader_parameter/center = Vector2(0, 0)
+shader_parameter/radius = 40.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_m5sac"]
+shader = ExtResource("3_2ig3i")
+shader_parameter/center = Vector2(0, 0)
+shader_parameter/radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pbdvi"]
+size = Vector2(290.5, 36.039063)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e4rdl"]
+size = Vector2(32, 156)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r6dgt"]
+size = Vector2(43.8125, 155.25977)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m5sac"]
+size = Vector2(20, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6asft"]
+size = Vector2(9.5, 24)
+
+[node name="Level1Inside" type="Node2D" unique_id=1865000178]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1233688691]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=93678713]
+position = Vector2(500, 250)
+texture = ExtResource("1_c5jxb")
+
+[node name="Sprite2D1" type="Sprite2D" parent="StaticBody2D" unique_id=1072328867]
+material = SubResource("ShaderMaterial_6lmv3")
+position = Vector2(500, 250)
+texture = ExtResource("2_6lmv3")
+
+[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D" unique_id=1118778283]
+material = SubResource("ShaderMaterial_m5sac")
+position = Vector2(500, 250)
+texture = ExtResource("4_ji71y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1628194326]
+position = Vector2(498, 304)
+shape = SubResource("RectangleShape2D_pbdvi")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1373949113]
+position = Vector2(659, 209)
+shape = SubResource("RectangleShape2D_e4rdl")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=986363498]
+position = Vector2(332.09375, 210.37012)
+shape = SubResource("RectangleShape2D_r6dgt")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=110133090]
+position = Vector2(440, 249)
+texture = ExtResource("5_cjaap")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1397167862]
+position = Vector2(397, 249)
+texture = ExtResource("5_cjaap")
+
+[node name="Door" type="Area2D" parent="." unique_id=891496574]
+script = ExtResource("6_cn6lj")
+target_scene = "uid://cjl6bn4iogt0i"
+target_spawn = "respawn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=32616809]
+position = Vector2(493, 274)
+shape = SubResource("RectangleShape2D_m5sac")
+
+[node name="Prompt" type="Sprite2D" parent="Door" unique_id=1506185752]
+position = Vector2(504, 264)
+texture = ExtResource("7_6scix")
+
+[node name="Door3" type="Area2D" parent="." unique_id=2024089628]
+script = ExtResource("6_cn6lj")
+target_scene = "uid://beic2ts87qcp0"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door3" unique_id=340014946]
+position = Vector2(549, 274)
+shape = SubResource("RectangleShape2D_6asft")
+
+[node name="Prompt" type="Sprite2D" parent="Door3" unique_id=357776640]
+position = Vector2(554.75, 264)
+texture = ExtResource("7_6scix")
+
+[node name="CharacterBody2D" parent="." unique_id=755965021 node_paths=PackedStringArray("hidden_sprite_1", "hidden_sprite_2") instance=ExtResource("8_s4lqd")]
+position = Vector2(492, 270)
+hidden_sprite_1 = NodePath("../StaticBody2D/Sprite2D1")
+radius_1 = 60.0
+hidden_sprite_2 = NodePath("../StaticBody2D/Sprite2D2")
+radius_2 = 30.0
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=115811343]
+position = Vector2(-13, -17)
+offset = Vector2(0, 20)
+
+[node name="LeavePart3" type="Marker2D" parent="." unique_id=451150294]
+position = Vector2(436, 275)

@@ -29,18 +29,30 @@ extends CharacterBody2D
 @export var hidden_sprite_1: Sprite2D
 @export var radius_1: float = 40.0
 @export var offset_1 := Vector2(1, 4)
+@export var bob_delay_1: float = 0        # seconds to shift sprite 1's bob
+
 @export var hidden_sprite_2: Sprite2D
 @export var radius_2: float = 70.0
-@export var offset_2 := Vector2(1, 4)   # how many steps per second
-@export var bob_pixels: float = 1.0     # how far each step moves
-@export var bob_delay_1: float = 0   # seconds to shift sprite 1's bob
-@export var bob_delay_2: float = 0    # seconds to shift sprite 2's bob
+@export var offset_2 := Vector2(1, 4)
+@export var bob_delay_2: float = 0
+
+@export var hidden_sprite_3: Sprite2D
+@export var radius_3: float = 100.0
+@export var offset_3 := Vector2(1, 4)
+@export var bob_delay_3: float = 0
+
+@export var bob_pixels: float = 1.0       # how far each bob step moves
 
 @export_group("Camera")
 @export var camera_lerp: float = 8.0
 @export var cam_dead_zone := Vector2(20.0, 10.0)
 var _cam_pos := Vector2.ZERO
 
+@export_group("Phase")
+@export var phase_layer := 3                  # the physics layer number your phase walls use
+@export var phase_time := 1.0                 # how long you can pass through walls
+@export var phase_cooldown := 0.5
+@export var phase_tint := Color(1, 1, 1, 0.5) # sprite look while phasing
 
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
@@ -49,6 +61,10 @@ var _dash_timer := 0.0
 var _dash_dir := Vector2.ZERO
 var _can_dash := true
 var _facing := 1.0
+var _air_jump_available := true
+var _phasing := false
+var _phase_timer := 0.0
+var _phase_cd := 0.0
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
@@ -61,14 +77,17 @@ func _ready() -> void:
 	_ensure_action("move_down",  [KEY_S, KEY_DOWN])
 	_ensure_action("jump",       [KEY_SPACE, KEY_W, KEY_UP])
 	_ensure_action("dash",       [KEY_SHIFT, KEY_K])
+	_ensure_action("phase", [KEY_Q, KEY_L])
 	camera.position_smoothing_enabled = false
 	camera.process_callback = Camera2D.CAMERA2D_PROCESS_PHYSICS
 	camera.top_level = true
 	_cam_pos = global_position
 	camera.global_position = _cam_pos.round()
-	for s in [hidden_sprite_1, hidden_sprite_2]:
+	for s in [hidden_sprite_1, hidden_sprite_2, hidden_sprite_3]:
 		if s and s.material:
 			s.material = s.material.duplicate()
+	if Door.pending_spawn != "":
+		_apply_pending_spawn.call_deferred()
 
 func _ensure_action(action: StringName, keys: Array) -> void:
 	if InputMap.has_action(action):
@@ -79,24 +98,41 @@ func _ensure_action(action: StringName, keys: Array) -> void:
 		ev.physical_keycode = key
 		InputMap.action_add_event(action, ev)
 
+func teleport_to(pos: Vector2) -> void:
+	global_position = pos
+	velocity = Vector2.ZERO
+	_cam_pos = pos                          # snap the camera so it doesn't slide
+	camera.global_position = _cam_pos.round()
+
+func _apply_pending_spawn() -> void:
+	var marker := get_tree().current_scene.find_child(Door.pending_spawn, true, false)
+	Door.pending_spawn = ""
+	if marker:
+		teleport_to(marker.global_position)
+
 func _physics_process(delta: float) -> void:
+	_update_phase(delta)
 	_move(delta)
 	_update_camera()
 	_update_reveal(hidden_sprite_1, radius_1, (global_position + offset_1 + _bob_offset(bob_delay_1)).round())
 	_update_reveal(hidden_sprite_2, radius_2, (global_position + offset_2 + _bob_offset(bob_delay_2)).round())
-	
+	_update_reveal(hidden_sprite_3, radius_3, (global_position + offset_3 + _bob_offset(bob_delay_3)).round())
+
 func _bob_offset(delay: float) -> Vector2:
 	if sprite.animation != "idle":
 		return Vector2.ZERO                     # walking, jumping, falling: no bob
 	var fps := sprite.sprite_frames.get_animation_speed("idle") * sprite.speed_scale
 	var phase := float(sprite.frame) + sprite.frame_progress + delay * fps
 	var tall := posmod(floori(phase), 2) == 0   # even = frame 0, the taller frame
-	return Vector2(0.0, -bob_pixels if tall else 0.0)
+	var y := 0.0
+	if tall:
+		y = -bob_pixels
+	return Vector2(0.0, y)
 
-func _update_reveal(sprite: Sprite2D, radius: float, center: Vector2) -> void:
-	if sprite == null:
+func _update_reveal(target: Sprite2D, radius: float, center: Vector2) -> void:
+	if target == null:
 		return
-	var mat := sprite.material as ShaderMaterial
+	var mat := target.material as ShaderMaterial
 	if mat:
 		mat.set_shader_parameter("center", center)
 		mat.set_shader_parameter("radius", radius)
@@ -110,14 +146,6 @@ func _update_camera() -> void:
 	camera.global_position = _cam_pos.round()
 
 func _move(delta: float) -> void:
-	
-	var diff := global_position - _cam_pos
-	if absf(diff.x) > cam_dead_zone.x:
-		_cam_pos.x = global_position.x - signf(diff.x) * cam_dead_zone.x
-	if absf(diff.y) > cam_dead_zone.y:
-		_cam_pos.y = global_position.y - signf(diff.y) * cam_dead_zone.y
-	camera.global_position = _cam_pos.round()
-	
 	var input_x := Input.get_axis("move_left", "move_right")
 	if input_x != 0.0:
 		_facing = signf(input_x)
@@ -125,6 +153,7 @@ func _move(delta: float) -> void:
 	# Timers
 	if is_on_floor():
 		_coyote_timer = coyote_time
+		_air_jump_available = true
 		if _dash_timer <= 0.0:
 			_can_dash = true
 	else:
@@ -136,7 +165,7 @@ func _move(delta: float) -> void:
 		_jump_buffer_timer = maxf(_jump_buffer_timer - delta, 0.0)
 
 	# Dash start
-	if Input.is_action_just_pressed("dash") and _can_dash and _dash_timer <= 0.0:
+	if Door.dash_unlocked and Input.is_action_just_pressed("dash") and _can_dash and _dash_timer <= 0.0:
 		var aim := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		_dash_dir = aim.normalized() if aim != Vector2.ZERO else Vector2(_facing, 0.0)
 		_dash_timer = dash_time
@@ -164,7 +193,7 @@ func _move(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, max_run * input_x, run_accel * mult * delta)
 
-		# Gravity: half strength at the apex while jump is held, capped fall speed
+	# Gravity: half strength at the apex while jump is held, capped fall speed
 	if not is_on_floor():
 		var g := gravity
 		if absf(velocity.y) < half_grav_threshold and Input.is_action_pressed("jump"):
@@ -189,6 +218,12 @@ func _move(delta: float) -> void:
 		_var_jump_timer = var_jump_time
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
+	elif _jump_buffer_timer > 0.0 and _air_jump_available and Door.double_jump_unlocked:
+		velocity.y = jump_speed - jump_v_boost
+		velocity.x += jump_h_boost * input_x
+		_var_jump_timer = var_jump_time
+		_jump_buffer_timer = 0.0
+		_air_jump_available = false
 
 	move_and_slide()
 	_update_animation(input_x)
@@ -208,3 +243,31 @@ func _update_animation(input_x: float) -> void:
 	if sprite.sprite_frames and sprite.sprite_frames.has_animation(anim):
 		if sprite.animation != anim:
 			sprite.play(anim)
+
+func _update_phase(delta: float) -> void:
+	_phase_cd = maxf(_phase_cd - delta, 0.0)
+
+	if Door.phase_unlocked and Input.is_action_just_pressed("phase") \
+			and not _phasing and _phase_cd <= 0.0:
+		_phasing = true
+		_phase_timer = phase_time
+		set_collision_mask_value(phase_layer, false)
+		sprite.modulate = phase_tint
+
+	if _phasing:
+		_phase_timer -= delta
+		if _phase_timer <= 0.0:
+			_try_end_phase()
+
+func _try_end_phase() -> void:
+	# Only turn the walls back on if we're not standing inside one.
+	var saved := collision_mask
+	collision_mask = 1 << (phase_layer - 1)   # test against the phase layer only
+	var stuck := test_move(global_transform, Vector2.ZERO, null, 0.001, true)
+	collision_mask = saved
+	if stuck:
+		return                                # still inside a wall, keep phasing and retry next frame
+	set_collision_mask_value(phase_layer, true)
+	_phasing = false
+	_phase_cd = phase_cooldown
+	sprite.modulate = Color.WHITE
