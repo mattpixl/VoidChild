@@ -154,7 +154,7 @@ position = Vector2(399, 246)
 [node name="Area2D" type="Area2D" parent="." unique_id=19783148]
 position = Vector2(-168, -19)
 script = ExtResource("10_p4exf")
-text = "Im feeling better, I think I can Remember more"
+text = "I'm Feeling Better. I Think I Can Remember More."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=119477532]
 position = Vector2(569, 248)
@@ -179,7 +179,7 @@ vertical_alignment = 1
 [node name="Area2D2" type="Area2D" parent="." unique_id=2079613964]
 position = Vector2(-316, -19)
 script = ExtResource("10_p4exf")
-text = "I was Sent Back in Time to Solve the Eternal Darkness!"
+text = "I Was Sent Back In Time To Solve The Eternal Darkness!"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=25882886]
 position = Vector2(569, 248)
@@ -204,7 +204,7 @@ vertical_alignment = 1
 [node name="Area2D3" type="Area2D" parent="." unique_id=144022960]
 position = Vector2(-19, -19)
 script = ExtResource("10_p4exf")
-text = "Is it Getting Lighter out Here?"
+text = "Is It Getting Lighter Out Here?"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=438080889]
 position = Vector2(569, 248)

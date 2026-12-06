@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://d4n370l2nr32y"]
+
+[ext_resource type="Script" uid="uid://lfyuudmet8gn" path="res://Scripts/pause_menu.gd" id="1_2nc7s"]
+[ext_resource type="Texture2D" uid="uid://8l8ryy4fyp5k" path="res://Spites/Part1/MainIsland1.png" id="2_d3xb4"]
+[ext_resource type="FontFile" uid="uid://3x7rkcnyoflc" path="res://Fonts/m5x7.ttf" id="3_mxa3g"]
+[ext_resource type="Texture2D" uid="uid://bx80ouv65c1qx" path="res://Spites/title1.png" id="4_e8sti"]
+[ext_resource type="Texture2D" uid="uid://c46gnxmc58uy0" path="res://Spites/T1.png" id="5_d3xb4"]
+[ext_resource type="Texture2D" uid="uid://bi2hosmk1kks4" path="res://Spites/title2.png" id="5_q2yj1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yytgh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_e8sti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_q2yj1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 1.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rg4ux"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[node name="Pause" type="CanvasLayer" unique_id=907956505]
+layer = 100
+
+[node name="PauseMenu" type="Control" parent="." unique_id=485075048 node_paths=PackedStringArray("continue_button", "quit_button")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_2nc7s")
+continue_button = NodePath("CenterContainer/VBoxContainer/Continue")
+quit_button = NodePath("CenterContainer/VBoxContainer/Quit")
+
+[node name="TextureRect" type="TextureRect" parent="PauseMenu" unique_id=947893811]
+layout_mode = 0
+offset_left = -292.0
+offset_top = -141.0
+offset_right = 708.0
+offset_bottom = 359.0
+texture = ExtResource("2_d3xb4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="PauseMenu" unique_id=46806731]
+position = Vector2(183, 93)
+sprite_frames = SubResource("SpriteFrames_yytgh")
+autoplay = "default"
+
+[node name="Sprite2D" type="Sprite2D" parent="PauseMenu" unique_id=1305351510]
+position = Vector2(25, 171)
+texture = ExtResource("5_d3xb4")
+
+[node name="CenterContainer" type="CenterContainer" parent="PauseMenu" unique_id=1161631894]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/CenterContainer" unique_id=15465307]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1094676165]
+layout_mode = 2
+
+[node name="Continue" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=1943441441]
+custom_minimum_size = Vector2(80, 20)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_mxa3g")
+theme_override_styles/focus = SubResource("StyleBoxFlat_rg4ux")
+text = "Continue"
+
+[node name="Quit" type="Button" parent="PauseMenu/CenterContainer/VBoxContainer" unique_id=250291116]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_mxa3g")
+text = "Quit"

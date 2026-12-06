@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://c5arwiupvtkjs" path="res://PlayerThings/player.gd" id="1_dtqjt"]
 [ext_resource type="Texture2D" uid="uid://bg7itov17haj3" path="res://Spites/Idle/Fidle1.png" id="2_5ncpa"]
+[ext_resource type="AudioStream" uid="uid://bwygh5ic6ct6p" path="res://Sounds/Jump.mp3" id="2_i11r5"]
+[ext_resource type="AudioStream" uid="uid://cta1me5lxei5d" path="res://Sounds/air_move.wav" id="3_serho"]
 [ext_resource type="Texture2D" uid="uid://bna45bone4cga" path="res://Spites/Idle/Fidle2.png" id="3_wi0c6"]
 [ext_resource type="Texture2D" uid="uid://cdwrla42foog7" path="res://Spites/Walking/Fwalking1.png" id="4_hp6x6"]
 [ext_resource type="Texture2D" uid="uid://dhe1ukqsa4xo3" path="res://Spites/Walking/Fwalking2.png" id="5_3tkgg"]
@@ -44,6 +46,9 @@ size = Vector2(14, 24)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=755965021]
 script = ExtResource("1_dtqjt")
+jump_sound = ExtResource("2_i11r5")
+dash_sound = ExtResource("3_serho")
+sfx_volume_db = -24.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1675918332]
 sprite_frames = SubResource("SpriteFrames_d6rpx")

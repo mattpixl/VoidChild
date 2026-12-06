@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+const DoorScript = preload("res://Scripts/door.gd")
 # Values are px/s for a 320x180 view, based on Celeste's own numbers.
 @export_group("Run")
 @export var max_run: float = 90.0
@@ -54,6 +55,11 @@ var _cam_pos := Vector2.ZERO
 @export var phase_cooldown := 0.5
 @export var phase_tint := Color(1, 1, 1, 0.5) # sprite look while phasing
 
+@export_group("Sound")
+@export var jump_sound: AudioStream
+@export var dash_sound: AudioStream
+@export var sfx_volume_db := -4.0
+
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
 var _var_jump_timer := 0.0
@@ -65,6 +71,8 @@ var _air_jump_available := true
 var _phasing := false
 var _phase_timer := 0.0
 var _phase_cd := 0.0
+var _jump_sfx: AudioStreamPlayer
+var _dash_sfx: AudioStreamPlayer
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var camera: Camera2D = $Camera2D
@@ -88,6 +96,9 @@ func _ready() -> void:
 			s.material = s.material.duplicate()
 	if Door.pending_spawn != "":
 		_apply_pending_spawn.call_deferred()
+	_jump_sfx = _make_sfx(jump_sound)
+	_dash_sfx = _make_sfx(dash_sound)
+	
 
 func _ensure_action(action: StringName, keys: Array) -> void:
 	if InputMap.has_action(action):
@@ -170,7 +181,7 @@ func _move(delta: float) -> void:
 		_dash_dir = aim.normalized() if aim != Vector2.ZERO else Vector2(_facing, 0.0)
 		_dash_timer = dash_time
 		_can_dash = false
-		_var_jump_timer = 0.0
+		_play_sfx(_dash_sfx)
 
 	# Dashing overrides everything else
 	if _dash_timer > 0.0:
@@ -218,12 +229,14 @@ func _move(delta: float) -> void:
 		_var_jump_timer = var_jump_time
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
+		_play_sfx(_jump_sfx)
 	elif _jump_buffer_timer > 0.0 and _air_jump_available and Door.double_jump_unlocked:
 		velocity.y = jump_speed - jump_v_boost
 		velocity.x += jump_h_boost * input_x
 		_var_jump_timer = var_jump_time
 		_jump_buffer_timer = 0.0
 		_air_jump_available = false
+		_play_sfx(_jump_sfx)
 
 	move_and_slide()
 	_update_animation(input_x)
@@ -271,3 +284,14 @@ func _try_end_phase() -> void:
 	_phasing = false
 	_phase_cd = phase_cooldown
 	sprite.modulate = Color.WHITE
+
+func _make_sfx(stream: AudioStream) -> AudioStreamPlayer:
+	var p := AudioStreamPlayer.new()
+	p.stream = stream
+	p.volume_db = sfx_volume_db
+	add_child(p)
+	return p
+
+func _play_sfx(p: AudioStreamPlayer) -> void:
+	if p and p.stream:
+		p.play()

@@ -154,7 +154,7 @@ position = Vector2(399, 246)
 [node name="Area2D" type="Area2D" parent="." unique_id=1969329526]
 position = Vector2(-505, -57)
 script = ExtResource("10_s3mrg")
-text = "What happend, and Why is my Head in so Much Pain"
+text = "What Happened, And Why Is My Head In So Much Pain?"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1387436311]
 position = Vector2(569, 248)
@@ -179,7 +179,7 @@ vertical_alignment = 1
 [node name="Area2D3" type="Area2D" parent="." unique_id=550241017]
 position = Vector2(-172, -19)
 script = ExtResource("10_s3mrg")
-text = "I Wonder whats in Here"
+text = "I Wonder What's In Here."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=627209148]
 position = Vector2(569, 248)
@@ -204,7 +204,7 @@ vertical_alignment = 1
 [node name="Area2D2" type="Area2D" parent="." unique_id=2064959740]
 position = Vector2(-328, -19)
 script = ExtResource("10_s3mrg")
-text = "Where is This, Its so Cooled and Dark"
+text = "Where Is This? It's So Cold And Dark."
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=302715909]
 position = Vector2(569, 248)

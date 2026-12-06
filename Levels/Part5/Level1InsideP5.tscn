@@ -12,6 +12,9 @@
 [ext_resource type="FontFile" uid="uid://3x7rkcnyoflc" path="res://Fonts/m5x7.ttf" id="10_57od5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jn50t"]
+shader = ExtResource("2_sd7fc")
+shader_parameter/center = Vector2(0, 0)
+shader_parameter/radius = 40.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_m5sac"]
 shader = ExtResource("2_sd7fc")
@@ -82,7 +85,6 @@ texture = ExtResource("5_7r4qc")
 [node name="Door" type="Area2D" parent="." unique_id=891496574]
 script = ExtResource("6_h2012")
 target_scene = "uid://banwg4hcneyta"
-target_spawn = "respawn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=32616809]
 position = Vector2(493, 274)
@@ -94,10 +96,42 @@ texture = ExtResource("7_o1kme")
 
 [node name="CharacterBody2D" parent="." unique_id=755965021 node_paths=PackedStringArray("hidden_sprite_1", "hidden_sprite_2") instance=ExtResource("8_m1aba")]
 position = Vector2(492, 270)
+max_run = null
+run_accel = null
+run_reduce = null
+air_mult = null
+gravity = null
+max_fall = null
+half_grav_threshold = null
+jump_speed = null
+var_jump_time = null
+jump_h_boost = null
+coyote_time = null
+jump_buffer_time = null
+boost_decay = null
+jump_v_boost = null
+v_boost_decay = null
+dash_speed = null
+dash_time = null
+dash_end_speed = null
 hidden_sprite_1 = NodePath("../StaticBody2D/Sprite2D1")
 radius_1 = 60.0
+offset_1 = null
+bob_delay_1 = null
 hidden_sprite_2 = NodePath("../StaticBody2D/Sprite2D2")
 radius_2 = 30.0
+offset_2 = null
+bob_delay_2 = null
+radius_3 = null
+offset_3 = null
+bob_delay_3 = null
+bob_pixels = null
+camera_lerp = null
+cam_dead_zone = null
+phase_layer = null
+phase_time = null
+phase_cooldown = null
+phase_tint = null
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=115811343]
 position = Vector2(-13, -17)

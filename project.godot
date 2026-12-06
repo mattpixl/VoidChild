@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="VoidChild"
-run/main_scene="uid://3m6y0kygi62x"
+run/main_scene="uid://d31dtrtoptp0i"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 run/max_fps=60
 config/icon="res://icon.svg"
@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 DisplaySetup="*uid://ylsf7j44jrq6"
+Music="*uid://pw28qsltq6fd"
+PauseMenu="*uid://d4n370l2nr32y"
 
 [display]
 

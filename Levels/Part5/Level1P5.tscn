@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c5qtqd8dxio5w" path="res://PlayerThings/Player.tscn" id="7_460k2"]
 [ext_resource type="Texture2D" uid="uid://cmrlv063n080q" path="res://Spites/Part1/mainisland4.png" id="8_u0pk4"]
 [ext_resource type="Script" uid="uid://cfcyc6efq8s4d" path="res://Scripts/trigger_text.gd" id="12_kbhaw"]
+[ext_resource type="Script" uid="uid://c6vx3qs5s7r8h" path="res://Scripts/reset_zone.gd" id="13_kbhaw"]
 [ext_resource type="FontFile" uid="uid://3x7rkcnyoflc" path="res://Fonts/m5x7.ttf" id="13_r61xb"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jx8xo"]
@@ -48,6 +49,9 @@ shader_parameter/radius = 40.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2a8ik"]
 size = Vector2(96, 66)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kbhaw"]
+size = Vector2(1769, 20)
 
 [node name="Level1Test" type="Node2D" unique_id=916816477]
 
@@ -109,6 +113,7 @@ shape = SubResource("RectangleShape2D_hlg7n")
 
 [node name="Door" type="Area2D" parent="." unique_id=1656159666]
 script = ExtResource("5_jnsmx")
+target_scene = "uid://dlk6nvfw44af1"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Door" unique_id=727557310]
 position = Vector2(400, 250)
@@ -192,7 +197,7 @@ vertical_alignment = 1
 [node name="Area2D3" type="Area2D" parent="." unique_id=1001129158]
 position = Vector2(-19, -19)
 script = ExtResource("12_kbhaw")
-text = "I Wonder If The Lake Below Me Isn't Frozen Anymore!"
+text = "I Wonder If The Lake Below Me Isn't Frozen Anymore?"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1090837257]
 position = Vector2(569, 248)
@@ -213,3 +218,11 @@ text = "
 "
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Area2D4" type="Area2D" parent="." unique_id=1443682869]
+script = ExtResource("13_kbhaw")
+title_scene = "uid://d31dtrtoptp0i"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=1349486375]
+position = Vector2(312.5, 667)
+shape = SubResource("RectangleShape2D_kbhaw")
